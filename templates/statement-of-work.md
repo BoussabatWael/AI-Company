@@ -21,7 +21,7 @@ Date: {YYYY-MM-DD} · Reference: {SOW-YYYY-NNN}
 | Item | Held by | Studio access |
 | --- | --- | --- |
 | Keys and funds | Client | None |
-| Provider account | Client | Sandbox keys only |
+| Provider account | Client | Sandbox keys only; the client adds live keys to its own secrets store |
 | Production monitoring | Client | Read-only, if a care plan is signed |
 
 ## 4. Acceptance tests
@@ -43,7 +43,7 @@ The build is accepted when all tests pass in a test environment. The client appr
 
 ## 6. Price and payment
 
-Fixed price: {amount} {currency}. 50% at signing, 50% at go-live, each due within 14 days. Scoping fee of USD 2,500 credited.
+Fixed price: {amount} {currency}. 50% at signing, 50% at go-live, each due within 14 days. Scoping fee of USD 2,500 credited. Paid by bank transfer in AED, USD or EUR, or in bitcoin, on-chain or over Lightning, at the client's choice.
 
 ## 7. Change requests
 

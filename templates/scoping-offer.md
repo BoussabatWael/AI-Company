@@ -10,7 +10,7 @@ Date: {YYYY-MM-DD} · Valid until: {date + 14 days}
 
 ## What the scoping week delivers
 
-1. **Architecture decision:** custody, provider choice, fees, and how inbound liquidity is handled.
+1. **Architecture decision:** custody, provider choice, fees, and how inbound liquidity is bought, refilled and paid for.
 2. **Cost estimate** for the build, and for a care plan if needed.
 3. **Statement of work:** a fixed price, the scope, acceptance tests and a timeline.
 
@@ -22,7 +22,7 @@ Date: {YYYY-MM-DD} · Valid until: {date + 14 days}
 
 ## Price
 
-USD 2,500, paid up front by bank transfer in AED, USD or EUR. It is credited in full to the build if you sign the statement of work within 30 days.
+USD 2,500, paid up front by bank transfer in AED, USD or EUR, or in bitcoin, on-chain or over Lightning. It is credited in full to the build if you sign the statement of work within 30 days.
 
 ## What we need from you
 

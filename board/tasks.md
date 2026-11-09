@@ -13,7 +13,7 @@ Statuses: `open` → `doing` → `review` → `done`, or `blocked` (with the rea
 | T05 | First green run of `lab/net/reset.sh` on this Mac; fix the scripts if needed | Engineering | 2026-11-14 | done | Founder ran it 2026-11-09: 3 nodes synced, channels active, smoke test passed |
 | T22 | Fill in your payment details in `templates/invoice.md`: bank account, Lightning address, on-chain receive method | Founder | 2026-11-14 | open | Completed invoice template |
 | T06 | Publish the live office board artifact | Manager | 2026-11-14 | done | https://claude.ai/artifact/Pan2W59WuC6XQRKYN2MjvR |
-| T07 | Check `offers/` against the report; list gaps for the founder | Proposals | 2026-11-14 | open | `reports/proposals/` |
+| T07 | Check `offers/` against the report; list gaps for the founder | Proposals | 2026-11-14 | review | `reports/proposals/2026-11-09-T07.md`: 4 template fixes, 8 proposed `offers/` fixes, decisions 1–6 |
 | T08 | First 15 scored leads in the two first segments | Leads | 2026-11-18 | open | `leads/2026-W47.md` |
 | T09 | Draft first 10 outreach messages from leads scoring 7+ | Proposals | 2026-11-19 | open | `sales/outreach/` |
 | T10 | Book a UAE accountant or lawyer: bitcoin payments, VAT, contract terms | Founder | 2026-11-20 | open | Meeting date |
