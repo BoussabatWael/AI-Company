@@ -28,7 +28,7 @@ Statuses: `open` → `doing` → `review` → `done`, or `blocked` (with the rea
 | T14 | QA review of both demos | QA | 2026-11-29 | open | `reports/qa/` |
 | T15 | Public L402 demo on mainnet, option 1: small VPS with LND and Aperture, receive-only credential, seed stays on the server | Founder + Engineering | 2026-11-29 | open | Demo link |
 | T21 | Public L402 demo, option 2: hosted wallet with NWC limited to `make_invoice` and `lookup_invoice`, plus a small custom L402 middleware | Engineering | 2026-12-03 | open | Second demo link |
-| T16 | Lawyer review of commercial terms and scoping agreement | Founder | 2026-11-27 | open | Approved terms |
+| T16 | Lawyer review of `offers/commercial-terms.md`, `templates/scoping-agreement.md` and the design-partner section of `templates/statement-of-work.md`; bring forward if a call is booked before 2026-11-27 | Founder | 2026-11-27 | open | Approved terms |
 | T17 | Insurance quote, checking digital-asset cover | Founder | 2026-11-27 | open | Quote |
 | T18 | 40 offers sent in total (founder sends, ~5 a week from Nov 16) | Founder | 2026-12-08 | open | `sales/pipeline.md` |
 | T19 | Payout demo video (2 minutes) | Engineering | 2026-12-01 | open | Video link |
