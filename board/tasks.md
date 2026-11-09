@@ -25,7 +25,7 @@ Statuses: `open` → `doing` → `review` → `done`, or `blocked` (with the rea
 | --- | --- | --- | --- | --- | --- |
 | T12 | 30 scored leads in total | Leads | 2026-11-25 | open | `leads/2026-W48.md` |
 | T13 | Build the payout demo on regtest (Demo specs, Demo 2) | Engineering | 2026-11-28 | open | `lab/payout-demo/` |
-| T14 | QA review of both demos | QA | 2026-11-29 | open | `reports/qa/` |
+| T14 | QA review of both demos | QA | 2026-11-29 | blocked | L402 demo reviewed 2026-11-09: sent back to Engineering (4 Medium, 5 Low findings, `reports/qa/2026-11-09-T11-review.md`); waits for those fixes, and for T13 before the payout demo review |
 | T15 | Public L402 demo on mainnet, option 1: small VPS with LND and Aperture, receive-only credential, seed stays on the server | Founder + Engineering | 2026-11-29 | open | Demo link |
 | T21 | Public L402 demo, option 2: hosted wallet with NWC limited to `make_invoice` and `lookup_invoice`, plus a small custom L402 middleware | Engineering | 2026-12-03 | open | Second demo link |
 | T16 | Lawyer review of commercial terms and scoping agreement | Founder | 2026-11-27 | open | Approved terms |
