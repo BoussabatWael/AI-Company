@@ -17,7 +17,7 @@ Statuses: `open` → `doing` → `review` → `done`, or `blocked` (with the rea
 | T08 | First 15 scored leads in the two first segments | Leads | 2026-11-18 | open | `leads/2026-W47.md` |
 | T09 | Draft first 10 outreach messages from leads scoring 7+ | Proposals | 2026-11-19 | open | `sales/outreach/` |
 | T10 | Book a UAE accountant or lawyer: bitcoin payments, VAT, contract terms | Founder | 2026-11-20 | open | Meeting date |
-| T11 | Build the L402 demo API on regtest (Demo specs, Demo 1) | Engineering | 2026-11-24 | open | `lab/l402-demo/` |
+| T11 | Build the L402 demo API on regtest (Demo specs, Demo 1) | Engineering | 2026-11-24 | review | `lab/l402-demo/`; 8 of 8 tests pass on a fresh network; report `reports/engineering/2026-11-09-T11.md`; QA next (T14) |
 
 ## Weeks 3–4 (2026-11-23 to 2026-12-08)
 

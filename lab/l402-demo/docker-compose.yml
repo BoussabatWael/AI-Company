@@ -1,0 +1,31 @@
+# Aperture (Lightning Labs' L402 proxy) for the L402 demo.
+# It joins the regtest lab's network to reach alice, and listens on the host's
+# loopback only. Start it with ./up.sh, which writes run/aperture.yaml first.
+# Do not edit lab/net/docker-compose.yml for this demo.
+
+name: l402-demo
+
+services:
+  aperture:
+    image: ${L402_APERTURE_IMAGE:-lightninglabs/aperture:v0.6.0}
+    command: ["--configfile=/etc/aperture/aperture.yaml"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${L402_APERTURE_PORT:-8700}:8700"
+    volumes:
+      - ./run/aperture.yaml:/etc/aperture/aperture.yaml:ro
+      # Only the TLS cert and the invoice macaroon: never the admin macaroon.
+      - ${L402_LND_TLS_CERT:?run ./up.sh}:/lnd/tls.cert:ro
+      - ${L402_LND_INVOICE_MACAROON:?run ./up.sh}:/lnd/invoice.macaroon:ro
+      - aperture-data:/root/.aperture
+    networks:
+      - lab
+
+networks:
+  lab:
+    external: true
+    name: ${L402_DOCKER_NETWORK:-ln-lab_default}
+
+volumes:
+  # Aperture's token secrets. Losing them voids every token already sold.
+  aperture-data:

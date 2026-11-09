@@ -1,0 +1,36 @@
+# Aperture config template. up.sh fills in the L402_* placeholders from the
+# settings (see env.example) and writes the result to run/aperture.yaml
+# (gitignored, because it holds the upstream key). A literal dollar sign is
+# written as two dollar signs here.
+
+# Plain HTTP inside the host. The edge (edge.py) is the only client; TLS for the
+# public demo is ended in front of the edge (task T15).
+listenaddr: "0.0.0.0:8700"
+insecure: true
+servestatic: false
+debuglevel: "info"
+
+# Aperture's default backend is etcd. SQLite keeps it to one container.
+dbbackend: "sqlite"
+sqlite:
+  dbfile: "/root/.aperture/aperture.db"
+
+# The Lightning backend. Aperture loads only invoice.macaroon from macdir:
+# it can create and look up invoices, and cannot pay.
+authenticator:
+  network: "${L402_NETWORK}"
+  lndhost: "${L402_LND_HOST}"
+  tlspath: "/lnd/tls.cert"
+  macdir: "/lnd"
+
+services:
+  - name: "fees"
+    hostregexp: '.*'
+    pathregexp: '^/v1/.*$$'
+    address: "${L402_API_UPSTREAM}"
+    protocol: http
+    price: ${L402_PRICE_SAT}
+    # Sent with every request Aperture lets through. api.py refuses requests
+    # without it, so nobody reaches the API without passing Aperture.
+    headers:
+      X-Upstream-Key: "${L402_UPSTREAM_KEY}"
