@@ -32,6 +32,12 @@ The board file is the record. Sessions do not remember past conversations, so an
 | Sunday 21:30 | Manager | Weekly review in `reports/manager/`: what went wrong, the fix, what changes next week |
 | Friday 16:00 | Docs and Delivery | Weekly client updates (starts with the first client) |
 
+The first three run as scheduled tasks in the Claude desktop app (sidebar → Scheduled): `studio-daily-brief`, `studio-weekly-leads` and `studio-weekly-review`. They start a few minutes after the hour, and only while the app is open; a missed run happens at the next launch. The Friday routine is added when Docs and Delivery starts.
+
+## Office board
+
+The live office board is at https://claude.ai/artifact/Pan2W59WuC6XQRKYN2MjvR. It shows decisions and tasks waiting for the founder, each department's status, the 60-day gates and every task. The manager refreshes it from the board files, as described in `team/office-board.md`.
+
 ## Task statuses
 
 `open` → `doing` → `review` (waiting for QA or the founder) → `done`, or `blocked` with the reason.

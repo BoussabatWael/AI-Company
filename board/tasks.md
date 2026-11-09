@@ -8,11 +8,11 @@ Statuses: `open` → `doing` → `review` → `done`, or `blocked` (with the rea
 | --- | --- | --- | --- | --- | --- |
 | T01 | Read the handbook and job files; note changes in `board/decisions.md` | Founder | 2026-11-11 | open | Approved handbook |
 | T02 | Install Docker Desktop (or OrbStack) so the lab can run | Founder | 2026-11-11 | done | OrbStack installed 2026-11-09 |
-| T03 | Schedule the three routines (08:00 brief, Monday leads, Sunday review) | Founder | 2026-11-12 | open | Scheduled tasks |
+| T03 | Schedule the three routines (08:00 brief, Monday leads, Sunday review) | Founder | 2026-11-12 | done | Scheduled 2026-11-09 in the Claude app |
 | T04 | Confirm the freelance permit lists software development or IT consulting | Founder | 2026-11-13 | open | Yes/no in `board/decisions.md` |
 | T05 | First green run of `lab/net/reset.sh` on this Mac; fix the scripts if needed | Engineering | 2026-11-14 | done | Founder ran it 2026-11-09: 3 nodes synced, channels active, smoke test passed |
 | T22 | Fill in your payment details in `templates/invoice.md`: bank account, Lightning address, on-chain receive method | Founder | 2026-11-14 | open | Completed invoice template |
-| T06 | Publish the live office board artifact | Manager | 2026-11-14 | open | Board link in `team/README.md` |
+| T06 | Publish the live office board artifact | Manager | 2026-11-14 | done | https://claude.ai/artifact/Pan2W59WuC6XQRKYN2MjvR |
 | T07 | Check `offers/` against the report; list gaps for the founder | Proposals | 2026-11-14 | open | `reports/proposals/` |
 | T08 | First 15 scored leads in the two first segments | Leads | 2026-11-18 | open | `leads/2026-W47.md` |
 | T09 | Draft first 10 outreach messages from leads scoring 7+ | Proposals | 2026-11-19 | open | `sales/outreach/` |
