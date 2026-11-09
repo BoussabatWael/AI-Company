@@ -107,7 +107,7 @@ Defaults run on the regtest lab. Change them in `lab/l402-demo/.env` (copy `env.
 - **Plain HTTP.** The edge and Aperture talk HTTP over loopback, and the edge itself serves HTTP. TLS for the public demo goes in front of the edge.
 - **The Python services run on the host, not in Docker**, because no Python image is on the approved list. Aperture reaches `api.py` through `host.docker.internal`, which OrbStack and Docker Desktop provide. On a Linux server, add `extra_hosts: ["host.docker.internal:host-gateway"]` and have `api.py` listen where the container can reach it, or run Aperture with host networking.
 - **Stop the demo before `../net/reset.sh`.** Aperture is attached to the lab's network, and the reset cannot remove that network while it is. `./test.sh` does this for you.
-- **lnget is not used.** The spec names `lnget` from Lightning Agent Tools for the agent example and the landing page. It is not approved yet (see `board/decisions.md`), so `agent.sh` and the landing page use `curl` and `lncli`.
+- **lnget is not used.** The spec names `lnget` from Lightning Agent Tools for the agent example and the landing page. The founder chose `curl` and `lncli` instead on 2026-11-09 (see `board/decisions.md`), so `agent.sh` and the landing page use those.
 - **The QR encoder is checked by hand, not by the tests.** Five sample codes (versions 1 to 29, all four error-correction levels) decoded correctly with macOS's built-in QR detector on 2026-11-09. A real phone wallet cannot pay a regtest invoice, so the phone flow was checked in a browser, paying from bob.
 - **Public mode is tested against a local stand-in for mempool.space**, plus one manual call to the real API on 2026-11-09.
 
