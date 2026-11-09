@@ -35,3 +35,5 @@ Pipeline: leads / contacted / replied / calls / scoping signed
 ## Sunday review format
 
 Saved as `reports/manager/YYYY-MM-DD-weekly-review.md`: what went wrong, how to fix it, what changes next week, pipeline counts, hours the founder spent (ask), and progress against the 60-day goal.
+
+In the same review, check that the Status line and the package table in `README.md` still match `board/tasks.md` and `offers/packages.md`. Propose any changes in `board/decisions.md`.
