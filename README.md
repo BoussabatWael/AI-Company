@@ -19,6 +19,7 @@ flowchart LR
 - The founder talks only to the **Studio Manager**. The manager writes tasks to [`board/tasks.md`](board/tasks.md), starts the department sessions, reads their reports and brings back only decisions.
 - Each **department** reads its job file, does its tasks and ends each one with a report in [`reports/`](reports/README.md).
 - Nothing leaves the studio without the founder's approval: no message, post, proposal, invoice, merge or payment.
+- The live [office board](https://claude.ai/artifact/Pan2W59WuC6XQRKYN2MjvR) shows what waits for the founder, each department's status, the 60-day gates and every task. See [`team/office-board.md`](team/office-board.md).
 
 | Department | Job | Starts |
 | --- | --- | --- |
@@ -94,6 +95,8 @@ Open Claude Code in this folder.
 | Monday 09:00 | Leads | The week's scored lead list |
 | Sunday 21:30 | Manager | Weekly review and pipeline counts |
 | Friday 16:00 | Docs and Delivery | Weekly client updates (from the first client) |
+
+The first three are scheduled tasks in the Claude desktop app. They run only while the app is open; a missed run happens at the next launch.
 
 ## Safety rules
 

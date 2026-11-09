@@ -1,0 +1,268 @@
+<meta name="dash-one-writer">
+<style>
+  .ob { font-family: var(--font-anthropic-sans); display: grid; gap: var(--cds-gap-lg); }
+  .ob-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .ob-head p { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+  .ob-head p b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .ob-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .ob-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; display: grid; gap: var(--cds-gap-sm); align-content: start; }
+  .ob-card h2, .ob-section h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .ob-section { display: grid; gap: var(--cds-gap-sm); }
+  .ob-note { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ob-depts { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  .ob-dept h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .ob-pill { justify-self: start; display: inline-block; font-size: var(--cds-font-size-caption); line-height: 1.6; padding: 0 var(--cds-pad-sm); border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
+  .ob-pill.is-working, .ob-pill.is-done { color: var(--color-ok); border-color: currentColor; }
+  .ob-pill.is-review { color: var(--color-warn); border-color: currentColor; }
+  .ob-pill.is-stuck { color: var(--color-bad); border-color: currentColor; }
+  .ob-counts { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .ob-now { margin: 0; font-size: var(--cds-font-size-caption); }
+  .ob-table-wrap { overflow: auto; max-height: 26rem; }
+  .ob table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ob th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); position: sticky; top: 0; background: var(--color-panel); }
+  .ob td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .ob td.ob-nowrap { white-space: nowrap; }
+  .ob-bar { height: 0.375rem; border-radius: var(--cds-radius); background: var(--cds-chart-grid); overflow: hidden; margin-top: var(--cds-gap-xs); min-width: 4rem; }
+  .ob-bar > span { display: block; height: 100%; border-radius: var(--cds-radius); }
+  .ob [data-dash-source-state=empty] { color: transparent; }
+  .ob [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  @media (max-width: 40rem) { .ob .ob-narrow-hide { display: none; } }
+</style>
+
+<div class="ob">
+  <header class="ob-head" id="top">
+    <h1>Studio Office Board</h1>
+    <p>Waiting for you: <b data-draw="needs-total" data-source="needs" data-field="total">—</b>. Next deadline: <b data-draw="needs-next" data-source="needs" data-field="next_due">—</b>.</p>
+  </header>
+
+  <section class="ob-grid" id="needs-you" aria-label="Needs you">
+    <div class="ob-card">
+      <h2>Decisions waiting for you</h2>
+      <p class="ob-note">Open items in board/decisions.md, with the recommendation.</p>
+      <div class="ob-table-wrap">
+        <table data-source="decisions" data-row-key="title">
+          <thead><tr><th data-field="title">Decision</th><th data-field="deadline">Deadline</th><th data-field="detail" class="ob-narrow-hide">Recommendation</th></tr></thead>
+          <tbody data-draw="decisions-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ob-card">
+      <h2>Your tasks</h2>
+      <p class="ob-note">Founder tasks not done yet, soonest first.</p>
+      <div class="ob-table-wrap">
+        <table data-source="tasks" data-row-key="id">
+          <thead><tr><th data-field="id">ID</th><th data-field="task">Task</th><th data-field="due">Due</th><th data-field="status">Status</th></tr></thead>
+          <tbody data-draw="founder-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ob-section" id="departments">
+    <h2>Departments</h2>
+    <div class="ob-depts">
+      <article class="ob-card ob-dept">
+        <h3>Studio Manager</h3>
+        <span class="ob-pill" data-draw="dept-status" data-dept="Manager" data-source="departments" data-field="status" data-where="department=Manager">—</span>
+        <p class="ob-now">Now: <span data-draw="dept-current" data-dept="Manager" data-source="departments" data-field="current" data-where="department=Manager">—</span></p>
+        <p class="ob-counts"><span data-draw="dept-open" data-dept="Manager" data-source="departments" data-field="open" data-where="department=Manager">—</span> open · <span data-draw="dept-doing" data-dept="Manager" data-source="departments" data-field="doing" data-where="department=Manager">—</span> doing · <span data-draw="dept-done" data-dept="Manager" data-source="departments" data-field="done" data-where="department=Manager">—</span> done</p>
+      </article>
+      <article class="ob-card ob-dept">
+        <h3>Leads</h3>
+        <span class="ob-pill" data-draw="dept-status" data-dept="Leads" data-source="departments" data-field="status" data-where="department=Leads">—</span>
+        <p class="ob-now">Now: <span data-draw="dept-current" data-dept="Leads" data-source="departments" data-field="current" data-where="department=Leads">—</span></p>
+        <p class="ob-counts"><span data-draw="dept-open" data-dept="Leads" data-source="departments" data-field="open" data-where="department=Leads">—</span> open · <span data-draw="dept-doing" data-dept="Leads" data-source="departments" data-field="doing" data-where="department=Leads">—</span> doing · <span data-draw="dept-done" data-dept="Leads" data-source="departments" data-field="done" data-where="department=Leads">—</span> done</p>
+      </article>
+      <article class="ob-card ob-dept">
+        <h3>Proposals</h3>
+        <span class="ob-pill" data-draw="dept-status" data-dept="Proposals" data-source="departments" data-field="status" data-where="department=Proposals">—</span>
+        <p class="ob-now">Now: <span data-draw="dept-current" data-dept="Proposals" data-source="departments" data-field="current" data-where="department=Proposals">—</span></p>
+        <p class="ob-counts"><span data-draw="dept-open" data-dept="Proposals" data-source="departments" data-field="open" data-where="department=Proposals">—</span> open · <span data-draw="dept-doing" data-dept="Proposals" data-source="departments" data-field="doing" data-where="department=Proposals">—</span> doing · <span data-draw="dept-done" data-dept="Proposals" data-source="departments" data-field="done" data-where="department=Proposals">—</span> done</p>
+      </article>
+      <article class="ob-card ob-dept">
+        <h3>Engineering</h3>
+        <span class="ob-pill" data-draw="dept-status" data-dept="Engineering" data-source="departments" data-field="status" data-where="department=Engineering">—</span>
+        <p class="ob-now">Now: <span data-draw="dept-current" data-dept="Engineering" data-source="departments" data-field="current" data-where="department=Engineering">—</span></p>
+        <p class="ob-counts"><span data-draw="dept-open" data-dept="Engineering" data-source="departments" data-field="open" data-where="department=Engineering">—</span> open · <span data-draw="dept-doing" data-dept="Engineering" data-source="departments" data-field="doing" data-where="department=Engineering">—</span> doing · <span data-draw="dept-done" data-dept="Engineering" data-source="departments" data-field="done" data-where="department=Engineering">—</span> done</p>
+      </article>
+      <article class="ob-card ob-dept">
+        <h3>QA and Security</h3>
+        <span class="ob-pill" data-draw="dept-status" data-dept="QA" data-source="departments" data-field="status" data-where="department=QA">—</span>
+        <p class="ob-now">Now: <span data-draw="dept-current" data-dept="QA" data-source="departments" data-field="current" data-where="department=QA">—</span></p>
+        <p class="ob-counts"><span data-draw="dept-open" data-dept="QA" data-source="departments" data-field="open" data-where="department=QA">—</span> open · <span data-draw="dept-doing" data-dept="QA" data-source="departments" data-field="doing" data-where="department=QA">—</span> doing · <span data-draw="dept-done" data-dept="QA" data-source="departments" data-field="done" data-where="department=QA">—</span> done</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ob-card" id="gates">
+    <h2>60-day gates</h2>
+    <p class="ob-note">Progress toward the Day 30 and Day 60 checks, from the counts in sales/pipeline.md.</p>
+    <div class="ob-table-wrap">
+      <table data-source="gates" data-row-key="gate">
+        <thead><tr><th data-field="gate">Gate</th><th data-field="actual">Now</th><th data-field="target">Target</th><th data-field="due">Due</th></tr></thead>
+        <tbody data-draw="gates-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ob-card" id="tasks">
+    <h2>All tasks</h2>
+    <p class="ob-note">Every task in board/tasks.md, soonest first.</p>
+    <div class="ob-table-wrap">
+      <table data-source="tasks" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="task">Task</th><th data-field="owner" class="ob-narrow-hide">Owner</th><th data-field="due">Due</th><th data-field="status">Status</th></tr></thead>
+        <tbody data-draw="tasks-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  dash.calc('departments', {
+    inputs: ['tasks'],
+    title: 'Department status',
+    description: 'Each department’s tasks counted by status, with the task it is on or the next one due.',
+    fn: (tasks) => {
+      const departments = ['Manager', 'Leads', 'Proposals', 'Engineering', 'QA'];
+      return departments.map((department) => {
+        const mine = tasks.filter((t) => t.owner.split('+').map((s) => s.trim()).includes(department));
+        const count = (status) => mine.filter((t) => t.status === status).length;
+        const rank = (t) => (t.status === 'doing' ? 0 : 1);
+        const active = mine.filter((t) => t.status !== 'done').sort((a, b) => rank(a) - rank(b) || a.due.localeCompare(b.due));
+        const status = count('blocked') ? 'Stuck' : count('review') ? 'In review' : count('doing') ? 'Working' : active.length ? 'Ready' : 'Free';
+        return {
+          department,
+          status,
+          open: count('open'),
+          doing: count('doing'),
+          review: count('review'),
+          blocked: count('blocked'),
+          done: count('done'),
+          current: active.length ? `${active[0].id} ${active[0].task}` : 'Nothing open',
+        };
+      });
+    },
+  });
+
+  dash.calc('needs', {
+    inputs: ['decisions', 'tasks'],
+    title: 'Waiting for the founder',
+    description: 'Open decisions plus founder tasks not done, and the earliest deadline among them.',
+    fn: (decisions, tasks) => {
+      const open = decisions.filter((d) => d.status === 'open');
+      const mine = tasks.filter((t) => t.status !== 'done' && t.owner.split('+').map((s) => s.trim()).includes('Founder'));
+      const dates = [...open.map((d) => d.deadline), ...mine.map((t) => t.due)].filter(Boolean).sort();
+      return [{total: open.length + mine.length, decisions: open.length, tasks: mine.length, next_due: dates[0] || ''}];
+    },
+  });
+
+  dash.calc('gates', {
+    inputs: ['pipeline'],
+    title: '60-day gates',
+    description: 'The latest weekly pipeline counts against the Day 30 and Day 60 targets.',
+    fn: (pipeline) => {
+      const latest = pipeline[pipeline.length - 1] || {contacted: 0, replied: 0, calls: 0, scoping_signed: 0, builds_signed: 0};
+      return [
+        {gate: 'Offers sent', actual: latest.contacted, target: 40, due: '2026-12-08'},
+        {gate: 'Replies', actual: latest.replied, target: 8, due: '2026-12-08'},
+        {gate: 'Calls', actual: latest.calls, target: 3, due: '2026-12-08'},
+        {gate: 'Paid scoping or design partner', actual: latest.scoping_signed + latest.builds_signed, target: 1, due: '2027-01-07'},
+      ];
+    },
+  });
+
+  const rowsOf = (id) => {
+    const d = dash.data(id);
+    return d.status === 'ok' && Array.isArray(d.data) ? d.data : null;
+  };
+  const cell = (text, cls) => {
+    const td = document.createElement('td');
+    td.textContent = text == null ? '' : String(text);
+    if (cls) td.className = cls;
+    return td;
+  };
+  const pillCell = (status) => {
+    const td = document.createElement('td');
+    const span = document.createElement('span');
+    span.className = `ob-pill is-${status}`;
+    span.textContent = status;
+    td.append(span);
+    return td;
+  };
+  const isFounders = (t) => t.owner.split('+').map((s) => s.trim()).includes('Founder');
+  const byDue = (a, b) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
+
+  dash.draw('needs-total', (el) => {
+    const rows = rowsOf('needs');
+    el.textContent = rows && rows.length ? String(rows[0].total) : '—';
+  });
+  dash.draw('needs-next', (el) => {
+    const rows = rowsOf('needs');
+    el.textContent = rows && rows.length && rows[0].next_due ? rows[0].next_due : '—';
+  });
+
+  dash.draw('decisions-body', (tbody) => {
+    const rows = rowsOf('decisions');
+    tbody.replaceChildren(...(rows || [])
+      .filter((d) => d.status === 'open')
+      .sort((a, b) => a.deadline.localeCompare(b.deadline))
+      .map((d) => {
+        const tr = document.createElement('tr');
+        tr.append(cell(d.title), cell(d.deadline, 'ob-nowrap'), cell(d.detail, 'ob-narrow-hide'));
+        return tr;
+      }));
+  });
+
+  dash.draw('founder-body', (tbody) => {
+    const rows = rowsOf('tasks');
+    tbody.replaceChildren(...(rows || [])
+      .filter((t) => t.status !== 'done' && isFounders(t))
+      .sort(byDue)
+      .map((t) => {
+        const tr = document.createElement('tr');
+        tr.append(cell(t.id, 'ob-nowrap'), cell(t.task), cell(t.due, 'ob-nowrap'), pillCell(t.status));
+        return tr;
+      }));
+  });
+
+  dash.draw('tasks-body', (tbody) => {
+    const rows = rowsOf('tasks');
+    tbody.replaceChildren(...(rows || []).slice().sort(byDue).map((t) => {
+      const tr = document.createElement('tr');
+      tr.append(cell(t.id, 'ob-nowrap'), cell(t.task), cell(t.owner, 'ob-narrow-hide'), cell(t.due, 'ob-nowrap'), pillCell(t.status));
+      return tr;
+    }));
+  });
+
+  dash.draw('gates-body', (tbody) => {
+    const rows = rowsOf('gates');
+    tbody.replaceChildren(...(rows || []).map((g) => {
+      const tr = document.createElement('tr');
+      const now = cell(g.actual);
+      const bar = document.createElement('div');
+      bar.className = 'ob-bar';
+      const fill = document.createElement('span');
+      fill.style.width = `${Math.min(100, (g.actual / g.target) * 100)}%`;
+      fill.style.background = dash.colors[0];
+      bar.append(fill);
+      now.append(bar);
+      tr.append(cell(g.gate), now, cell(g.target), cell(g.due, 'ob-nowrap'));
+      return tr;
+    }));
+  });
+
+  const deptField = (field, withPill) => (el) => {
+    const rows = rowsOf('departments');
+    const row = rows ? rows.find((r) => r.department === el.dataset.dept) : null;
+    el.textContent = row ? String(row[field]) : '—';
+    if (withPill) {
+      const kind = row ? {Working: 'working', 'In review': 'review', Stuck: 'stuck', Free: 'done'}[row.status] || '' : '';
+      el.className = kind ? `ob-pill is-${kind}` : 'ob-pill';
+    }
+  };
+  dash.draw('dept-status', deptField('status', true));
+  dash.draw('dept-current', deptField('current'));
+  dash.draw('dept-open', deptField('open'));
+  dash.draw('dept-doing', deptField('doing'));
+  dash.draw('dept-done', deptField('done'));
+</script>

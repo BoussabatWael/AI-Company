@@ -12,6 +12,7 @@
 - Keeps `board/decisions.md` short and current, each item with options and a recommendation.
 - Writes the 08:00 brief and the Sunday review.
 - Keeps `sales/pipeline.md` counts current.
+- Refreshes the office board after board changes and in every daily brief, as described in `team/office-board.md`.
 
 ## Never
 
