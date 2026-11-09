@@ -43,9 +43,9 @@ Channels: `bob → alice` and `alice → carol`, 1,000,000 sat each.
 
 The images are set in `net/docker-compose.yml`, and can be overridden with `net/.env` (copy `net/env.example`). Checked on 2026-11-09: LND `v0.21.6-beta`, Bitcoin Core `29.5`.
 
-## Demos (to build)
+## Demos
 
-- `lab/l402-demo/`: L402 demo API (task T11). See the report's Demo specs tab.
-- `lab/payout-demo/`: payout demo (task T13).
+- `lab/l402-demo/`: L402 demo API (task T11): Aperture in front of a fee API, paid from bob. Start it with `l402-demo/up.sh`; test it on a fresh network with `l402-demo/test.sh`. See [l402-demo/README.md](l402-demo/README.md). Stop it (`l402-demo/down.sh`) before `net/reset.sh`.
+- `lab/payout-demo/`: payout demo (task T13, to build). See the report's Demo specs tab.
 
 The public L402 demo node does not live here. It runs on a separate server the founder controls, and the studio machine never holds its seed.

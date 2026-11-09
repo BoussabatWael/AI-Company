@@ -4,7 +4,16 @@ Newest first. Each item has the question, the options, a recommendation and a de
 
 ## Open
 
-1. **Packages for the demos.** Engineering needs approval before adding:
+1. **lnget for the L402 demo (T11).** The Demo specs name `lnget` from Lightning Agent Tools for the agent example and the landing page. Engineering built both with `curl` and `lncli` instead, because `lnget` is not approved.
+   - What it adds: a curl-like client that pays the 402 invoice and retries with the token by itself, so prospects see a one-line agent call. It caps spending with `--max-cost`.
+   - Maintainer: Lightning Labs ([lightning-agent-tools](https://github.com/lightninglabs/lightning-agent-tools), released February 2026, [The Block](https://www.theblock.co/post/389584)).
+   - Access: needs a node credential that can pay. In the lab that would be bob's regtest macaroon only, never a mainnet one.
+   - Risk: low on regtest; it is new software, so pin an official release.
+   - Options: (a) approve it, official releases only, for the lab and the landing page; (b) keep `curl` and `lncli`.
+   - Recommendation: (a). Engineering then adds an `lnget` example next to `agent.sh` and the command to the landing page.
+   - Deadline: 2026-11-20, before T14 (QA review).
+
+2. **Packages for the demos.** Engineering needs approval before adding:
    - Aperture (Lightning Labs' L402 proxy) for the VPS demo (T11, T15).
    - An NWC client library for the NWC variant (T21). Engineering proposes one with its maintainer, permissions and risk.
    - Recommendation: approve Aperture now; decide the NWC library when Engineering proposes it.

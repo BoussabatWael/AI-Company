@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L402 Fee API</title>
+  <meta name="description" content="Pay a few sats over Lightning and get Bitcoin fee estimates. No account, no API key.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="banner" id="regtest-banner" hidden>Regtest demo: test coins only, no real money.</div>
+  <main>
+    <header>
+      <p class="eyebrow">L402 demo</p>
+      <h1>Pay <span data-price>10</span> sats, get Bitcoin fee estimates</h1>
+      <p class="lead">This API has no sign-up and no API key. Any Lightning wallet, or any AI agent with a Lightning node, pays a small invoice and gets one answer.</p>
+    </header>
+
+    <section class="card">
+      <h2>How L402 works</h2>
+      <ol class="steps">
+        <li><strong>Ask.</strong> You call <code id="api-url">/v1/fees</code>. The server answers <code>402 Payment Required</code> with a Lightning invoice and a token (a macaroon) tied to that invoice.</li>
+        <li><strong>Pay.</strong> You pay the invoice. Paying reveals a secret, the preimage, that only a paid invoice gives up.</li>
+        <li><strong>Ask again.</strong> You send the token and the preimage. The server checks that they match and answers. Each payment buys one answer.</li>
+      </ol>
+      <p class="muted">Nothing is served before payment: the payment proxy checks the preimage against the invoice inside the token before the request reaches the API.</p>
+    </section>
+
+    <section class="card" id="try">
+      <h2>Try it with a phone wallet</h2>
+      <button type="button" id="get-invoice">Get an invoice for <span data-price>10</span> sats</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div id="invoice-box" hidden>
+        <div class="qr-wrap"><svg id="qr" role="img" aria-label="QR code of the Lightning invoice"></svg></div>
+        <label for="invoice-text">Invoice</label>
+        <div class="copy-row">
+          <input id="invoice-text" readonly>
+          <button type="button" class="secondary" data-copy="invoice-text">Copy</button>
+        </div>
+        <div id="regtest-pay" hidden>
+          <label for="regtest-cmd">On regtest, pay it from bob's node:</label>
+          <div class="copy-row">
+            <input id="regtest-cmd" readonly>
+            <button type="button" class="secondary" data-copy="regtest-cmd">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result" hidden>
+        <h3>Your answer</h3>
+        <table class="fees">
+          <thead><tr><th>Target</th><th>Fee rate</th></tr></thead>
+          <tbody id="fee-rows"></tbody>
+        </table>
+        <p class="muted" id="fee-source"></p>
+        <details>
+          <summary>Raw JSON</summary>
+          <pre id="raw-json"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>For agents and scripts</h2>
+      <p>Any HTTP client works. With curl:</p>
+      <pre id="curl-steps"></pre>
+      <p class="muted">A token works once. Send it again and you get a new <code>402</code> with a new invoice. If the Lightning backend is down, the API answers <code>503</code> and never serves data for free.</p>
+    </section>
+
+    <footer>
+      <p>Built by the Lightning Integration Studio with Lightning Labs' Aperture. Standard library code, no tracking.</p>
+    </footer>
+  </main>
+  <script src="/qr.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
