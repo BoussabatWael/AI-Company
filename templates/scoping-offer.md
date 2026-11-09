@@ -10,7 +10,7 @@ Date: {YYYY-MM-DD} · Valid until: {date + 14 days}
 
 ## What the scoping week delivers
 
-1. **Architecture decision:** custody, provider choice, fees, and how inbound liquidity is handled.
+1. **Architecture decision:** custody, provider choice, fees, and how inbound liquidity is bought, refilled and paid for.
 2. **Cost estimate** for the build, and for a care plan if needed.
 3. **Statement of work:** a fixed price, the scope, acceptance tests and a timeline.
 
@@ -22,7 +22,11 @@ Date: {YYYY-MM-DD} · Valid until: {date + 14 days}
 
 ## Price
 
-USD 2,500, paid up front by bank transfer in AED, USD or EUR. It is credited in full to the build if you sign the statement of work within 30 days.
+USD 2,500, paid up front: the invoice is due before kickoff. You can pay by bank transfer in AED, USD or EUR, or in bitcoin, on-chain or over Lightning, and you pay any transfer fees.
+
+The fee is credited in full to the build if you sign the statement of work within 30 days of receiving it. The credit comes off the build's signing invoice, and any remainder off the go-live invoice.
+
+{Design partner only:} The scoping fee is not discounted. The 40% design-partner price applies to the build's list price, before the credit.
 
 ## What we need from you
 
@@ -32,4 +36,4 @@ USD 2,500, paid up front by bank transfer in AED, USD or EUR. It is credited in 
 
 ## Next step
 
-Reply to accept, and we will send the short scoping agreement and the invoice.
+This offer is valid for 14 days. Reply by {valid-until date} to accept, and we will send the short scoping agreement and the invoice.
