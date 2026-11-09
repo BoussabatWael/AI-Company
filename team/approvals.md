@@ -27,4 +27,4 @@ The company prepares, and the founder decides.
 
 Add each approval with its date, for example: `2026-11-20 — Aperture (Lightning Labs L402 proxy) for the L402 demo`.
 
-- (none yet)
+- 2026-11-09 — Aperture (Lightning Labs' L402 reverse proxy, github.com/lightninglabs/aperture), official releases or the `lightninglabs/aperture` Docker image only, for the L402 demo (T11, T15).
