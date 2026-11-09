@@ -1,0 +1,27 @@
+# Secrets: never commit these
+.env
+.env.*
+*.macaroon
+*.key
+*.pem
+wallet.db
+wallet.dat
+*mnemonic*
+*.seed
+
+# Regtest lab state and exported test credentials
+lab/net/creds/
+lab/net/.env
+
+# Client secrets, if a client ever hands one over by mistake
+clients/*/secrets/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Build and OS noise
+node_modules/
+__pycache__/
+.venv/
+dist/
+.DS_Store

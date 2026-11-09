@@ -1,0 +1,97 @@
+# Regtest Lightning network for the studio's demos and tests.
+# bitcoind + three LND nodes: alice (demo services), bob (customer or agent), carol (payout recipient).
+# No volumes: `down` wipes all state, `stop` keeps it. Test-only credentials; never use on mainnet.
+# Image versions can be overridden in a .env file next to this one (see env.example).
+
+name: ln-lab
+
+x-lnd-common: &lnd-common
+  image: ${LND_IMAGE:-lightninglabs/lnd:v0.21.6-beta}
+  depends_on:
+    - bitcoind
+  restart: unless-stopped
+
+services:
+  bitcoind:
+    image: ${BITCOIND_IMAGE:-bitcoin/bitcoin:29.5}
+    restart: unless-stopped
+    command:
+      - bitcoind
+      - -regtest=1
+      - -server=1
+      - -txindex=1
+      - -rpcuser=lab
+      - -rpcpassword=lab
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -zmqpubrawblock=tcp://0.0.0.0:28332
+      - -zmqpubrawtx=tcp://0.0.0.0:28333
+      - -fallbackfee=0.0002
+    ports:
+      - "127.0.0.1:18443:18443"
+
+  alice:
+    <<: *lnd-common
+    command:
+      - --bitcoin.regtest
+      - --bitcoin.node=bitcoind
+      - --bitcoind.rpchost=bitcoind:18443
+      - --bitcoind.rpcuser=lab
+      - --bitcoind.rpcpass=lab
+      - --bitcoind.zmqpubrawblock=tcp://bitcoind:28332
+      - --bitcoind.zmqpubrawtx=tcp://bitcoind:28333
+      - --noseedbackup
+      - --listen=0.0.0.0:9735
+      - --rpclisten=0.0.0.0:10009
+      - --restlisten=0.0.0.0:8080
+      - --trickledelay=50
+      - --debuglevel=info
+      - --alias=alice
+      - --tlsextradomain=alice
+    ports:
+      - "127.0.0.1:10001:10009"
+      - "127.0.0.1:8081:8080"
+
+  bob:
+    <<: *lnd-common
+    command:
+      - --bitcoin.regtest
+      - --bitcoin.node=bitcoind
+      - --bitcoind.rpchost=bitcoind:18443
+      - --bitcoind.rpcuser=lab
+      - --bitcoind.rpcpass=lab
+      - --bitcoind.zmqpubrawblock=tcp://bitcoind:28332
+      - --bitcoind.zmqpubrawtx=tcp://bitcoind:28333
+      - --noseedbackup
+      - --listen=0.0.0.0:9735
+      - --rpclisten=0.0.0.0:10009
+      - --restlisten=0.0.0.0:8080
+      - --trickledelay=50
+      - --debuglevel=info
+      - --alias=bob
+      - --tlsextradomain=bob
+    ports:
+      - "127.0.0.1:10002:10009"
+      - "127.0.0.1:8082:8080"
+
+  carol:
+    <<: *lnd-common
+    command:
+      - --bitcoin.regtest
+      - --bitcoin.node=bitcoind
+      - --bitcoind.rpchost=bitcoind:18443
+      - --bitcoind.rpcuser=lab
+      - --bitcoind.rpcpass=lab
+      - --bitcoind.zmqpubrawblock=tcp://bitcoind:28332
+      - --bitcoind.zmqpubrawtx=tcp://bitcoind:28333
+      - --noseedbackup
+      - --listen=0.0.0.0:9735
+      - --rpclisten=0.0.0.0:10009
+      - --restlisten=0.0.0.0:8080
+      - --trickledelay=50
+      - --debuglevel=info
+      - --alias=carol
+      - --tlsextradomain=carol
+    ports:
+      - "127.0.0.1:10003:10009"
+      - "127.0.0.1:8083:8080"

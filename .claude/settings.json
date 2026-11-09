@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env*)",
+      "Read(**/*.macaroon)",
+      "Read(**/*.key)",
+      "Read(**/wallet.db)",
+      "Read(**/wallet.dat)",
+      "Read(**/*mnemonic*)",
+      "Read(**/*.seed)",
+      "Read(./lab/net/creds/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.lnd/**)",
+      "Read(~/.lightning/**)",
+      "Read(~/.bitcoin/**)",
+      "Edit(**/.env*)",
+      "Edit(**/*.macaroon)",
+      "Edit(**/*.key)",
+      "Edit(./lab/net/creds/**)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm add *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm install *)",
+      "Bash(yarn add *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(uv add *)",
+      "Bash(uv pip install *)",
+      "Bash(brew install *)",
+      "Bash(cargo install *)",
+      "Bash(cargo add *)",
+      "Bash(go install *)",
+      "Bash(go get *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rsync *)",
+      "Bash(docker login *)",
+      "Bash(docker push *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "excludedCommands": [
+      "docker *",
+      "./lab/net/*",
+      "bash lab/net/*"
+    ]
+  }
+}
